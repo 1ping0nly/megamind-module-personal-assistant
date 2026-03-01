@@ -29,3 +29,13 @@ skills:
     prompt: prompts/skills/inbox-summary.md
     triggers:
       - type: manual
+
+capabilities:
+  - skill: daily-briefing
+    visibility: tenant
+    inputSchema:
+      type: object
+      properties:
+        request:
+          type: string
+          description: "What to brief on — tasks, emails, schedule, or general status"
