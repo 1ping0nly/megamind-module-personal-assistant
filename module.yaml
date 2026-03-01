@@ -1,0 +1,31 @@
+name: personal-assistant
+version: 0.1.0
+description: Personal assistant with Asana tasks, email, memory, and web search
+
+tags: [productivity, assistant, personal]
+
+agent:
+  systemPrompt: prompts/system.md
+  model: claude-sonnet-4-20250514
+  maxTurns: 30
+  maxCostUsd: 0.50
+  mcpServers: [asana, email, memory, web-research]
+
+  session:
+    persistence: true
+    maxHistory: 30
+
+skills:
+  - name: daily-briefing
+    description: Morning briefing with today's tasks, unread emails, and relevant reminders
+    prompt: prompts/skills/daily-briefing.md
+    triggers:
+      - type: cron
+        expression: "0 7 * * 1-5"
+      - type: manual
+
+  - name: inbox-summary
+    description: Summarize unread emails and flag anything urgent
+    prompt: prompts/skills/inbox-summary.md
+    triggers:
+      - type: manual
